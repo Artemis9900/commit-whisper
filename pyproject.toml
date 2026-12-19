@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commit-whisper"
+version = "1.0.0"
+description = "Generate Conventional Commit messages from staged git diffs, with English and Chinese subjects"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "commit-whisper contributors" }]
+keywords = ["git", "commit", "conventional-commits", "chinese", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = ["click>=8.1,<9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+commit-whisper = "commit_whisper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["commit_whisper*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
